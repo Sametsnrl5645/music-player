@@ -28,7 +28,18 @@ jobs:
 
       - name: Ensure Android project files exist
         run: flutter create --platforms=android .
-
+        
+      - name: Çalışma klasörünü geçerli paket adına taşı
+        run: |
+          mkdir -p /tmp/luna_music_player
+          cp -rT . /tmp/luna_music_player
+          rm -rf /tmp/luna_music_player/.git
+          cd /tmp/luna_music_player
+          flutter pub get
+          flutter build apk --release
+          mkdir -p "$GITHUB_WORKSPACE/build/app/outputs/flutter-apk/"
+          cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/build/app/outputs/flutter-apk/"
+          
       - name: Install dependencies
         run: flutter pub get
 
