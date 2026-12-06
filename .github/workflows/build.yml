@@ -34,7 +34,14 @@ jobs:
 
       - name: Generate launcher icons
         run: dart run flutter_launcher_icons
-        - name: Uygulama adını Luna : Music Player yap
+        
+      - name: Eski varsayılan ikonları temizle ve Luna logosundan üret
+        run: |
+          rm -rf android/app/src/main/res/mipmap-*
+          rm -rf ios/Runner/Assets.xcassets/AppIcon.appiconset
+          dart run flutter_launcher_icons
+          
+      - name: Uygulama adını Luna : Music Player yap
         run: |
           python3 -c '
           from pathlib import Path
