@@ -34,6 +34,17 @@ jobs:
 
       - name: Generate launcher icons
         run: dart run flutter_launcher_icons
+        - name: Uygulama adını Luna : Music Player yap
+        run: |
+          python3 -c '
+          from pathlib import Path
+          import re
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          if manifest.exists():
+              text = manifest.read_text(encoding="utf-8")
+              text = re.sub(r"android:label=\"[^\"]*\"", "android:label=\"Luna : Music Player\"", text, count=1)
+              manifest.write_text(text, encoding="utf-8")
+          '
 
       - name: Build release APK
         run: flutter build apk --release
